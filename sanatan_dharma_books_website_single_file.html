@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sanatan Dharma Books</title>
+  <style>
+    :root{--bg:#fffaf0;--card:#ffffff;--accent:#b97a57;--muted:#6b6b6b;--shadow:rgba(16,16,16,0.08)}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',sans-serif;margin:0;background:linear-gradient(180deg,#fffaf0 0%,#fff 100%);color:#222}
+    header{background:linear-gradient(90deg,var(--accent),#c9895f);color:white;padding:28px 16px;display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,0.12);font-weight:700}
+    .title{font-size:18px;font-weight:700}
+    .subtitle{font-size:13px;opacity:0.95}
+    main{max-width:980px;margin:20px auto;padding:16px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .btn{background:var(--card);border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:8px;cursor:pointer;box-shadow:0 6px 18px var(--shadow);}
+    .btn.primary{background:var(--accent);color:white;border:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px var(--shadow);border:1px solid rgba(0,0,0,0.03)}
+    h2{margin:0 0 8px 0}
+    p{margin:6px 0;color:var(--muted);line-height:1.5}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(0,0,0,0.04);display:inline-block}
+    footer{max-width:980px;margin:20px auto;padding:16px;color:var(--muted);font-size:13px}
+    .download{margin-left:auto}
+    pre{white-space:pre-wrap;word-break:break-word}
+    @media (max-width:420px){header{padding:18px} .title{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ॐ</div>
+    <div>
+      <div class="title">Sanatan Dharma Books</div>
+      <div class="subtitle" id="tagline">Hindu dharma ki mukhya kitaben — हिंदी & English</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="btn" id="toggleLang">Show in English</button>
+      <button class="btn" id="downloadBtn">Download HTML</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <h2 id="heading">Hindu dharma ki pramukh kitaben</h2>
+        <div class="tag">Reference list • हिंदी / English</div>
+      </div>
+      <p id="intro">Yah page sanatan dharma ke mukhya granthon ki sajak soochi hai — shuruaat se lekar gehraai tak padhne ke liye upyukt. Aap ise copy karke apne use ke liye save kar sakte hain.</p>
+    </section>
+
+    <section style="margin-top:16px">
+      <div class="grid" id="booksGrid">
+        <!-- cards added by JS -->
+      </div>
+    </section>
+
+    <section style="margin-top:18px">
+      <div class="card">
+        <h3 id="howUse">Kaise istemal karein / How to use</h3>
+        <p id="howUseText">Aap "Download HTML" se is page ka ek copy le sakte hain. GitHub Pages ya Netlify par upload karke yeh publicly host kar sakte hain. Agar aap chahen to main aapko GitHub Pages par publish karne ki simple steps text mein de dunga.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Created for: <strong>Barinder</strong> • Use as personal reference. Edit as you like.
+  </footer>
+
+  <script>
+    // Data: Hindi + English
+    const books = [
+      {h:'वेद (Vedas)', e:'Vedas', d_h:'चार प्रमुख वेद: ऋग्वेद, यजुर्वेद, सामवेद, अथर्ववेद — मन्त्र, यज्ञ और दार्शनिक विचारों का मूल स्रोत।', d_e:'The four Vedas — Rigveda, Yajurveda, Samaveda, Atharvaveda. Core source of hymns, rituals and early philosophy.'},
+      {h:'उपनिषद (Upanishads)', e:'Upanishads', d_h:'वेदों का दार्शनिक सार — आत्मा, ब्रह्म और मोक्ष पर चिन्तन।', d_e:'Philosophical conclusions of the Vedas — reflections on Atman, Brahman and liberation.'},
+      {h:'महाभारत (Mahabharata)', e:'Mahabharata', d_h:'कुरुक्षेत्र का महान महाकाव्य — धर्म, नीति, युद्ध और जीवन के सबक।', d_e:'The great epic of Kurukshetra — teaching on dharma, duty, and human dilemmas.'},
+      {h:'रामायण (Ramayana)', e:'Ramayana', d_h:'भगवान राम की कथा — आदर्श चरित्र, कर्तव्य और धर्म।', d_e:'The story of Lord Rama — ideal conduct, duty and devotion.'},
+      {h:'भगवद गीता (Bhagavad Gita)', e:'Bhagavad Gita', d_h:'कर्म, भक्तिओर ज्ञान का सार — जीवन जीने की दार्शनिक मार्गदर्शिका।', d_e:'A concise guide on action, devotion and knowledge — core life philosophy.'},
+      {h:'पुराण (Puranas)', e:'Puranas', d_h:'कथात्मक ग्रंथ — भागवत, शिव, विष्णु आदि; धर्मकथाएँ और देवताओं के चरित्र।', d_e:'Narrative texts — e.g., Bhagavata, Shiva, Vishnu Puranas; mythological stories and traditions.'},
+      {h:'मनुस्मृति (Manusmriti)', e:'Manusmriti', d_h:'प्राचीन सामाजिक और धार्मिक नियमों का संग्रह — ऐतिहासिक सन्दर्भ में पढ़ें।', d_e:'Ancient code of social and religious laws — read in historical context.'},
+      {h:'पतंजलि योग सूत्र (Yoga Sutras)', e:'Yoga Sutras (Patanjali)', d_h:'योग का दार्शनिक और व्यवहारिक मार्गदर्शन।', d_e:'Philosophical and practical guide to Yoga practice.'},
+      {h:'योग वशिष्ठ (Yoga Vasistha)', e:'Yoga Vasistha', d_h:'अद्वैत और आत्म-ज्ञान पर विस्तृत उपदेश।', d_e:'Extensive teachings on non-duality and self-realization.'},
+      {h:'अष्टावक्र गीता (Ashtavakra Gita)', e:'Ashtavakra Gita', d_h:'सीधा और गहरा अद्वैत उपदेश।', d_e:'A direct, profound non-dual teaching.'},
+      {h:'विवेकचूड़ामणि (Vivekachudamani)', e:'Vivekachudamani', d_h:'आत्म-ज्ञान पर शंकराचार्य का महत्वपूर्ण ग्रंथ।', d_e:'A key Advaita text attributed to Adi Shankaracharya on self-knowledge.'},
+      {h:'नारद भक्ति सूत्र (Narada Bhakti Sutra)', e:'Narada Bhakti Sutra', d_h:'भक्ति मार्ग का संक्षेप सूत्र।', d_e:'Short aphorisms describing the path of devotion.'}
+    ];
+
+    const booksGrid = document.getElementById('booksGrid');
+    const langBtn = document.getElementById('toggleLang');
+    const downloadBtn = document.getElementById('downloadBtn');
+    let lang = 'hi';
+
+    function render(){
+      booksGrid.innerHTML = '';
+      books.forEach(b=>{
+        const card = document.createElement('div'); card.className='card';
+        const title = document.createElement('h3'); title.textContent = (lang==='hi')? b.h : b.e;
+        const desc = document.createElement('p'); desc.textContent = (lang==='hi')? b.d_h : b.d_e;
+        card.appendChild(title); card.appendChild(desc);
+        booksGrid.appendChild(card);
+      });
+      // toggle labels
+      if(lang==='hi'){langBtn.textContent='Show in English'; document.getElementById('heading').textContent='Hindu dharma ki pramukh kitaben'; document.getElementById('intro').textContent='Yah page sanatan dharma ke mukhya granthon ki sajak soochi hai — shuruaat se lekar gehraai tak padhne ke liye upyukt.'; document.getElementById('howUse').textContent='Kaise istemal karein / How to use'; document.getElementById('howUseText').textContent='Aap "Download HTML" se is page ka ek copy le sakte hain. GitHub Pages ya Netlify par upload karke yeh publicly host kar sakte hain.'}
+      else{langBtn.textContent='हिंदी में दिखाएँ'; document.getElementById('heading').textContent='Major books of Hindu Dharma'; document.getElementById('intro').textContent='This page lists major scriptures of Sanatan Dharma — helpful from beginner to advanced reading.'; document.getElementById('howUse').textContent='How to use / Kaise istemal karein'; document.getElementById('howUseText').textContent='Use "Download HTML" to save a local copy. Upload to GitHub Pages or Netlify to host publicly.'}
+    }
+
+    langBtn.addEventListener('click',()=>{ lang = (lang==='hi')? 'en' : 'hi'; render(); })
+
+    downloadBtn.addEventListener('click',()=>{
+      const blob = new Blob([document.documentElement.outerHTML],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='sanatan-dharma-books.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // initial render
+    render();
+  </script>
+</body>
+</html>
